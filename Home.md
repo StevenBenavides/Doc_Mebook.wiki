@@ -18,7 +18,7 @@
 5. [Roles y Permisos](#5-roles-y-permisos)
 6. [Guía de Estilo](#6-guía-de-estilo-y-medios)
 7. [Base de Datos](#7-base-de-datos-y-configuración-avanzada)
-8. [Changelog](#8-bitácora-de-mantenimiento-changelog)
+
 
 ---
 
