@@ -97,3 +97,11 @@ Definición de actores según el documento.
 ---
 
 ## 7. Base de Datos y Configuración Avanzada
+La manera en la que se va a trabajar el tema de la base de datos sera con los siguientes plugins:
+* WPFORMS
+<img width="592" height="185" alt="image" src="https://github.com/user-attachments/assets/0ea132df-abf6-4617-9d32-54b127b24b6c" />
+Este pluging nos ayuda con los formularios para el ingreso de credenciales como el registro de usuarios o en para el apartado de contactanos nos ayuda a ingresar el nombre y apellido tambien su correo electronico el ecual se va a almacenar en la base de datos de Mebook que esta conectada.
+Tambien sera necesario para la edicion del formulario el siguiente plugin:
+* WPFORMDB
+<img width="597" height="222" alt="image" src="https://github.com/user-attachments/assets/bb5a2315-64f4-41fd-bc6f-b115bfc0ab1b" />
+
