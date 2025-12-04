@@ -86,7 +86,7 @@ Definición de actores según el documento.
 
 ### Requisitos de Imágenes 
 * **Tipo:** Fotografías reales del producto (No portadas genéricas de internet).
-* **Calidad:** Resolución suficiente para verificar el estado físico ("Como Nuevo", "Muy Usado").
+* **Calidad:** Resolución suficiente para verificar el estado físico ("Nuevo", "Como Nuevo", "Muy Usado", "Usado", "Desgastado").
 * **Validación:** El sistema debe prevenir la carga de imágenes rotas o de muy baja calidad.
 
 ### Interfaz 
