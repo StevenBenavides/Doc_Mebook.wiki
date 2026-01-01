@@ -2,9 +2,9 @@
 
 | Metadatos | Detalle |
 | :--- | :--- |
-| **Última actualización** | `07/12/2025`  |
+| **Última actualización** | `31/12/2025`  |
 | **Desarrolladores** | Equipo Desarrollo MEBOOK (UTPL) |
-| **Versión del Documento** | 1.0.0 |
+| **Versión del Documento** | 1.5.0 |
 | **URL Producción** | [aqui el link de ala pagina en produccion] |
 | **URL Staging** | [aqui cuando este terminal va el link] |
 
