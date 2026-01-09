@@ -83,3 +83,83 @@ El servidor aceptó dichos valores manipulados y los almacenó directamente en l
 
 ## 10. Conclusiones
 Las pruebas realizadas evidencian configuraciones inseguras y una vulnerabilidad crítica de control de acceso en el módulo de publicación de libros. Aunque no se identificaron inyecciones o XSS explotables, la confianza excesiva en la validación del lado cliente representa un riesgo significativo. Se recomienda fortalecer la validación del lado servidor y aplicar medidas de seguridad propias del CMS WordPress.
+
+
+
+
+# INFORME TÉCNICO: PENTEST DE CÓDIGO FUENTE (CAJA BLANCA)
+
+**Elaborado por:** Sergi Montaño Galarza  
+**Tipo de prueba:** Caja Blanca  
+**Entorno:** Académico  
+**CMS evaluado:** WordPress  
+**Fecha:** Enero 2026
+
+---
+
+## 1. Introducción
+El presente informe documenta las pruebas de seguridad realizadas bajo un enfoque de **caja blanca** sobre dos plugins desarrollados internamente para una aplicación WordPress. En esta fase se contó con acceso completo al código fuente, permitiendo un análisis detallado de la lógica interna y controles de seguridad.
+
+## 2. Alcance
+Las pruebas se limitaron exclusivamente a los siguientes componentes:
+* **Plugin de Publicación de Libros**
+* **Plugin de Landing Page (Sobre Nosotros)**
+
+*Nota: No se evaluó el núcleo (core) de WordPress ni plugins de terceros.*
+
+## 3. Metodología
+Se realizó un **análisis estático de código fuente (SAST)**, revisando específicamente:
+* Validación y sanitización de entradas.
+* Mecanismos de control de acceso.
+* Protección contra Cross-Site Request Forgery (CSRF).
+* Manejo de datos provenientes de APIs externas.
+
+---
+
+## 4. Plugin "Publicar Libros"
+### Funcionalidad
+Este componente permite registrar libros mediante un formulario y autocompletar metadatos consumiendo la API de Google Books.
+
+### Hallazgos de Seguridad
+Tras el análisis del código, se identificaron las siguientes debilidades:
+* **Confianza excesiva en datos del cliente:** La lógica asume que los datos llegan limpios desde el navegador.
+* **Falta de validación del lado servidor:** Los campos no se verifican una vez recibidos por el script de procesamiento.
+* **Ausencia de protección CSRF:** No se implementan *nonces* de WordPress para validar el origen de las peticiones.
+* **Falta de verificación de roles:** Cualquier usuario autenticado (o incluso no autenticado, dependiendo de la ruta) podría ejecutar acciones reservadas.
+* **Riesgo potencial de XSS almacenado:** Los datos se guardan en la base de datos sin un proceso de filtrado previo.
+
+### Clasificación OWASP Top 10
+* **A01:** Broken Access Control
+* **A03:** Injection
+* **A05:** Security Misconfiguration
+
+---
+
+## 5. Plugin "Landing Page"
+### Funcionalidad
+Carga contenido informativo mediante una arquitectura MVC utilizando el *slug* de una página específica.
+
+### Evaluación
+Este plugin presenta un **bajo riesgo** de seguridad debido a que:
+* No interactúa con la base de datos para operaciones de escritura.
+* No procesa formularios de usuario.
+* Su superficie de ataque es mínima al ser meramente informativo.
+
+---
+
+## 6. Relación Caja Negra y Caja Blanca
+
+
+Existe una correlación directa entre ambas fases: las vulnerabilidades detectadas en el análisis de código (Caja Blanca) explican técnicamente por qué se pudieron manipular parámetros y omitir validaciones durante las pruebas externas (Caja Negra). La falta de validación en el backend es la causa raíz de los hallazgos previos.
+
+---
+
+## 7. Recomendaciones
+Para mitigar los riesgos identificados, se sugiere:
+1.  **Validar entradas en backend:** Nunca confiar en la validación de JavaScript/HTML.
+2.  **Sanitización y Escape:** Utilizar funciones nativas como `sanitize_text_field()` y `esc_html()`.
+3.  **Implementar Nonces:** Añadir `wp_create_nonce()` y `wp_verify_nonce()` en todos los formularios.
+4.  **Verificar permisos:** Utilizar `current_user_can()` antes de procesar cualquier cambio en el sistema.
+
+## 8. Conclusiones
+El **Plugin de Publicación de Libros** presenta vulnerabilidades críticas que comprometen la integridad del sitio y deben corregirse prioritariamente. Por el contrario, el **Plugin de Landing Page** mantiene una postura de seguridad aceptable debido a su simplicidad funcional.
